@@ -16,6 +16,9 @@ The library is organized into logical data structure categories:
 ### Set & Relationship Structures
 - **DisjointSet**: An optimized implementation of the Disjoint-Set (Union-Find) data structure. It features path compression and union-by-rank to provide near-constant time operations for grouping and connectivity checks.
 
+### Graph Algorithms
+- **TopologicalOrdering**: A deterministic topological sort (Kahn's algorithm) over nodes and their parents, with a caller-supplied tie-break, so the same graph always yields the same order. Nodes on or downstream of a cycle are reported in `unsortable` instead of looping.
+
 ### Geometric & Grid Structures
 - **Grid**: A 2D coordinate system utility for managing values in a matrix. It includes built-in support for point-based indexing and calculating adjacent neighbors.
 

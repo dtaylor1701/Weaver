@@ -7,7 +7,7 @@ Weaver is a lightweight, high-performance Swift library providing fundamental da
 The library is architected as a modular collection of independent data structures. Each component is self-contained within the `Weaver` namespace, ensuring zero internal cross-dependencies where possible to maintain a small memory footprint and high maintainability.
 
 ### Technical Stack
-- **Language:** Swift 5.6+
+- **Language:** Swift 6 (tools 6.0, Swift 6 language mode)
 - **Build System:** Swift Package Manager (SPM)
 - **Frameworks:** Foundation (minimal usage for core logic)
 - **Platform:** Cross-platform (macOS, iOS, Linux, etc.)
@@ -38,6 +38,13 @@ The library is architected as a modular collection of independent data structure
 - **DisjointSet**: A Union-Find implementation for tracking elements partitioned into disjoint sets.
     - **Optimization:** Uses **Path Compression** in `root(of:)` and **Union-by-Rank** in `union(node1:node2:)`.
     - **Complexity:** Nearly O(1) (amortized inverse Ackermann function) for connectivity checks and unions.
+
+### Graph Algorithms
+- **TopologicalOrdering**: A deterministic topological sort (Kahn's algorithm) of nodes given with their parents.
+    - **API:** `init(_:parents:by:)` (and `init(_:parents:)` for `Comparable` nodes); results in `order` and `unsortable`.
+    - **Determinism:** Ready nodes are taken smallest-first by the caller's strict total order, using `Heap` as the ready queue, so the same graph gives the same order regardless of input order. Parents outside the node set are ignored, so a sub-graph can be ordered alone.
+    - **Cycles:** Nodes on or downstream of a cycle are reported in `unsortable`; the algorithm never loops.
+    - **Complexity:** O((n + e) log n).
 
 ### Geometric & Grid Structures
 - **Grid**: A utility for 2D matrix manipulation.
