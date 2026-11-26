@@ -7,15 +7,15 @@
 - **Targets/Products**: Weaver, WeaverTests
 - **Top-level Directories**: Tests, Sources
 
-## Overview
+## Product
 
-@./README.md
+@./Product.md
 
 ## Design
 
 @./Design.md
 
-## Product
+## Overview
 
-@./Product.md
+@./README.md
 
